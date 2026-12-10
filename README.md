@@ -11,7 +11,7 @@ Package mostly provides raw C bindings for SDL3 with some convenience types for 
 
 - Swift 6.4 or later
 - macOS 15 or later, iOS 15 or later, Linux, or Windows
-- No system SDL3 installation required — prebuilt static libraries are bundled with the package
+- SDL3 binaries are bundled
 
 ## Installation
 
@@ -31,22 +31,6 @@ Then add `SDL3` to your target's dependencies:
     dependencies: ["SDL3"]
 )
 ```
-
-## Bundled SDL3 libraries
-
-The package ships SDL 3.4.22 as a SwiftPM artifact bundle in
-`Artifacts/CSDL3.artifactbundle`, so consumers do not need to install SDL3
-separately.
-
-| Platform | Architectures | Notes |
-| --- | --- | --- |
-| macOS | arm64, x86_64 | Full SDL feature set, linked against Apple frameworks |
-| iOS | arm64, arm64 simulator, x86_64 simulator | Full SDL feature set, linked against Apple frameworks |
-| Linux | x86_64, aarch64 | X11, ALSA and PulseAudio support (loaded dynamically at runtime) |
-| Windows | x86_64 | Direct3D 11/12, WASAPI and XInput support (MSVC ABI) |
-
-Linux builds do not currently enable Wayland, PipeWire, OpenGL, Vulkan or
-KMSDRM. Windows builds use the MSVC ABI; MinGW is not supported.
 
 ## Usage
 
