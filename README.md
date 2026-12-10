@@ -10,11 +10,8 @@ Package mostly provides raw C bindings for SDL3 with some convenience types for 
 ## Requirements
 
 - Swift 6.4 or later
-- macOS 15 or later
-- SDL3 installed on your system:
-  - macOS: `brew install sdl3`
-  - Debian/Ubuntu: `sudo apt install libsdl3-dev`
-  - Other platforms: see the [SDL3 installation guide](https://github.com/libsdl-org/SDL/blob/main/INSTALL.md)
+- macOS 15 or later, iOS 15 or later, Linux, or Windows
+- No system SDL3 installation required — prebuilt static libraries are bundled with the package
 
 ## Installation
 
@@ -35,6 +32,22 @@ Then add `SDL3` to your target's dependencies:
 )
 ```
 
+## Bundled SDL3 libraries
+
+The package ships SDL 3.4.22 as a SwiftPM artifact bundle in
+`Artifacts/CSDL3.artifactbundle`, so consumers do not need to install SDL3
+separately.
+
+| Platform | Architectures | Notes |
+| --- | --- | --- |
+| macOS | arm64, x86_64 | Full SDL feature set, linked against Apple frameworks |
+| iOS | arm64, arm64 simulator, x86_64 simulator | Full SDL feature set, linked against Apple frameworks |
+| Linux | x86_64, aarch64 | X11, ALSA and PulseAudio support (loaded dynamically at runtime) |
+| Windows | x86_64 | Direct3D 11/12, WASAPI and XInput support (MSVC ABI) |
+
+Linux builds do not currently enable Wayland, PipeWire, OpenGL, Vulkan or
+KMSDRM. Windows builds use the MSVC ABI; MinGW is not supported.
+
 ## Usage
 
 ```swift
@@ -50,5 +63,8 @@ The raw C API is re-exported, so any `SDL_*` symbol is available after `import S
 
 ## License
 
-This package is released under the MIT license. See [LICENSE](LICENSE) for details.
-SDL3 itself is licensed under the [zlib license](https://github.com/libsdl-org/SDL/blob/main/LICENSE.txt).
+The Swift package is released under the MIT license. See [LICENSE](LICENSE) for details.
+
+The bundled SDL3 binaries are licensed under the zlib license. See
+[Artifacts/CSDL3.artifactbundle/LICENSE.txt](Artifacts/CSDL3.artifactbundle/LICENSE.txt)
+for the SDL license text.

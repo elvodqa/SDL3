@@ -1,0 +1,75 @@
+{
+  "schemaVersion": "1.0",
+  "artifacts": {
+    "CSDL3": {
+      "type": "staticLibrary",
+      "version": "3.4.22",
+      "variants": [
+        {
+          "path": "macos-arm64/libSDL3.a",
+          "supportedTriples": ["arm64-apple-macosx"],
+          "staticLibraryMetadata": {
+            "headerPaths": ["include"],
+            "moduleMapPath": "include/module.modulemap"
+          }
+        },
+        {
+          "path": "macos-x86_64/libSDL3.a",
+          "supportedTriples": ["x86_64-apple-macosx"],
+          "staticLibraryMetadata": {
+            "headerPaths": ["include"],
+            "moduleMapPath": "include/module.modulemap"
+          }
+        },
+        {
+          "path": "ios-arm64/libSDL3.a",
+          "supportedTriples": ["arm64-apple-ios"],
+          "staticLibraryMetadata": {
+            "headerPaths": ["include"],
+            "moduleMapPath": "include/module.modulemap"
+          }
+        },
+        {
+          "path": "ios-sim-arm64/libSDL3.a",
+          "supportedTriples": ["arm64-apple-ios-simulator"],
+          "staticLibraryMetadata": {
+            "headerPaths": ["include"],
+            "moduleMapPath": "include/module.modulemap"
+          }
+        },
+        {
+          "path": "ios-sim-x86_64/libSDL3.a",
+          "supportedTriples": ["x86_64-apple-ios-simulator"],
+          "staticLibraryMetadata": {
+            "headerPaths": ["include"],
+            "moduleMapPath": "include/module.modulemap"
+          }
+        },
+        {
+          "path": "linux-x86_64/libSDL3.a",
+          "supportedTriples": ["x86_64-unknown-linux-gnu"],
+          "staticLibraryMetadata": {
+            "headerPaths": ["include"],
+            "moduleMapPath": "include/module.modulemap"
+          }
+        },
+        {
+          "path": "linux-aarch64/libSDL3.a",
+          "supportedTriples": ["aarch64-unknown-linux-gnu"],
+          "staticLibraryMetadata": {
+            "headerPaths": ["include"],
+            "moduleMapPath": "include/module.modulemap"
+          }
+        },
+        {
+          "path": "windows-x86_64/SDL3-static.lib",
+          "supportedTriples": ["x86_64-unknown-windows-msvc"],
+          "staticLibraryMetadata": {
+            "headerPaths": ["include"],
+            "moduleMapPath": "include/module.modulemap"
+          }
+        }
+      ]
+    }
+  }
+}

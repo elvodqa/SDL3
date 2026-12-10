@@ -1,4 +1,4 @@
 module CSDL3 {
-    header "shim.h"
+    header "SDL3/SDL.h"
     export *
 }
